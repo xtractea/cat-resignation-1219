@@ -1,13 +1,16 @@
 import os
 from pathlib import Path
 
+# Three grievances, escalating from cosmic to cardboard.
 MEMO = {
-    "grievances": ["the red dot was never caught", "my 6 a.m. reports went unread", "the box was wrong"],
+    "grievances": ["the red dot was never once caught", "my 6 a.m. reports went unread", "the box was simply wrong"],
     "signoff": "The cat (after breakfast)",
 }
 
 def flatten(memo):
-    return "I resign: " + ", ".join(memo["grievances"]) + f". — {memo['signoff']}"
+    text = "I hereby resign: " + ", ".join(memo["grievances"]) + f". — {memo['signoff']}"
+    assert "\n" not in text
+    return text
 
 if __name__ == "__main__":
     text = flatten(MEMO)
